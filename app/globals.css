@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  /* Official Mi Casa Typography (loaded via next/font/google — zero FOUT CLS) */
+  --font-display: var(--font-nunito-sans), "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Official Palette — Mediterranean Home Companion */
+  --color-canvas: #F7F9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #FAFCFA;
+  --color-surface-muted: #EEF3EE;
+  --color-surface-hover: #E5ECE6;
+
+  /* Official Inks (WCAG 2.2 AA verified >= 4.5:1) */
+  --color-ink: #17251F;
+  --color-ink-secondary: #64736B;
+  --color-ink-muted: #55665D;
+
+  /* Official Structural Borders */
+  --color-line: #E4EAE5;
+  --color-line-subtle: #EEF2EE;
+  --color-line-strong: #C9D4CC;
+
+  /* Primary Brand Green (#0F6B4A) & Soft Green (#DFF3E6) */
+  --color-brand: #0F6B4A;
+  --color-brand-hover: #0B553A;
+  --color-brand-active: #08432E;
+  --color-brand-soft: #DFF3E6;
+  --color-brand-soft-hover: #CEEBD8;
+  --color-brand-ink: #0B4B33;
+  --color-brand-line: #B3DEC4;
+
+  /* Structural Navy (#0B2F50) — Navigation, anchors & key hierarchy */
+  --color-navy: #0B2F50;
+  --color-navy-hover: #08243E;
+  --color-navy-soft: #EAF1F7;
+  --color-navy-line: #C6D7E7;
+
+  /* Warm Mediterranean Cream (#FFF6E6) — Culinary warmth & soft highlights */
+  --color-cream: #FFF6E6;
+  --color-cream-hover: #FCECCF;
+  --color-cream-line: #EED9B3;
+
+  /* Semantic Status Tokens (always paired with text/icon, never hue-only) */
+  --color-success: #15803D;
+  --color-success-soft: #ECFDF3;
+  --color-success-line: #BBF7D0;
+
+  --color-warning: #B45309;
+  --color-warning-ink: #78350F;
+  --color-warning-soft: #FFF6E6;
+  --color-warning-line: #EED9B3;
+
+  --color-danger: #B91C1C;
+  --color-danger-hover: #991B1B;
+  --color-danger-soft: #FEF2F2;
+  --color-danger-line: #FECACA;
+
+  --color-info: #0B2F50;
+  --color-info-soft: #EAF1F7;
+  --color-info-line: #C6D7E7;
+
+  /* Assistant Structural Shell (aligned with Navy #0B2F50) */
+  --color-tomatito: #0B2F50;
+  --color-tomatito-hover: #133E66;
+
+  /* Emil Kowalski Motion Curves */
+  --ease-ui-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-ui-inout: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-ui-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior: none;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Native mobile touch ergonomics: eliminate 300ms double-tap delay without disabling pinch zoom */
+  button,
+  a,
+  [role="button"],
+  [role="tab"],
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari auto-zoom on mobile form controls while preserving user zoom */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  /* Universal WCAG 2.2 AA visible keyboard focus indicator */
+  :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  :is(input, select, textarea):focus-visible {
+    outline-offset: 0px;
+  }
+
+  /* Respect user reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

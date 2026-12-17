@@ -1,0 +1,408 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado de usuario que enlaza la cuenta con su hogar activo.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "activeHouseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "personalNotes": { "type": "string", "minLength": 0, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "householdId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Household": {
+      "title": "Household",
+      "description": "Hogar principal con preferencias alimentarias, personas y configuración.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "city": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 220 },
+        "country": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "timezone": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "memberName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "peopleCount": { "type": "number" },
+        "dietaryPreferences": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "allergies": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "dislikedFoods": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "defaultLocation": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "repeatIntervalDays": { "type": "number" },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "memberName",
+        "peopleCount",
+        "dietaryPreferences",
+        "allergies",
+        "dislikedFoods",
+        "defaultLocation",
+        "repeatIntervalDays",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HouseholdMember": {
+      "title": "HouseholdMember",
+      "description": "Miembro autorizado dentro de un hogar para permitir compartir inventario y listas.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["owner", "member"] },
+        "displayName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "householdId", "role", "displayName", "joinedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Producto de alimentación o del hogar en el inventario.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "group": { "type": "string", "enum": ["alimentacion", "hogar"] },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "enum": ["unidades", "paquetes", "botellas", "botes", "cajas", "gramos", "kilogramos", "mililitros", "litros"] },
+        "location": { "type": "string", "enum": ["nevera", "congelador", "despensa", "armario", "otro"] },
+        "minQuantity": { "type": "number" },
+        "purchaseDate": { "type": "string", "minLength": 0, "maxLength": 10 },
+        "expiryDate": { "type": "string", "minLength": 0, "maxLength": 10 },
+        "expiryType": { "type": "string", "enum": ["ninguna", "caducidad", "consumo_preferente"] },
+        "expiryEstimated": { "type": "boolean" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "householdId",
+        "ownerId",
+        "memberIds",
+        "name",
+        "category",
+        "group",
+        "quantity",
+        "unit",
+        "location",
+        "minQuantity",
+        "expiryDate",
+        "expiryType",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealRecord": {
+      "title": "MealRecord",
+      "description": "Registro histórico de una comida preparada en casa.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array" },
+        "dishName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mealDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "mealType": { "type": "string", "enum": ["desayuno", "comida", "cena"] },
+        "mainIngredients": { "type": "array" },
+        "servings": { "type": "number" },
+        "recipeSummary": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "imageCategory": { "type": "string", "enum": ["carne", "pescado", "huevos", "cuchara"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "householdId",
+        "ownerId",
+        "memberIds",
+        "dishName",
+        "mealDate",
+        "mealType",
+        "mainIngredients",
+        "servings",
+        "recipeSummary",
+        "imageCategory",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklyMealPlan": {
+      "title": "WeeklyMealPlan",
+      "description": "Entrada del planificador semanal de comidas.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array" },
+        "weekStart": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "dayOfWeek": { "type": "string", "enum": ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"] },
+        "slot": { "type": "string", "enum": ["desayuno", "comida", "cena"] },
+        "dishName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "prepTime": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "servings": { "type": "number" },
+        "ingredients": { "type": "array" },
+        "missingIngredients": { "type": "array" },
+        "steps": { "type": "array" },
+        "imageCategory": { "type": "string", "enum": ["carne", "pescado", "huevos", "cuchara"] },
+        "status": { "type": "string", "enum": ["pendiente", "aceptado", "cocinado"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "householdId",
+        "ownerId",
+        "memberIds",
+        "weekStart",
+        "dayOfWeek",
+        "slot",
+        "dishName",
+        "prepTime",
+        "servings",
+        "ingredients",
+        "missingIngredients",
+        "steps",
+        "imageCategory",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShoppingItem": {
+      "title": "ShoppingItem",
+      "description": "Producto en la lista inteligente de la compra.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Fruta y verdura", "Carnicería", "Pescadería", "Lácteos", "Despensa", "Congelados", "Limpieza", "Higiene", "Otros"] },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "enum": ["unidades", "paquetes", "botellas", "botes", "cajas", "gramos", "kilogramos", "mililitros", "litros"] },
+        "source": { "type": "string", "enum": ["inventario", "receta", "manual"] },
+        "inventoryItemId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "purchased": { "type": "boolean" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "householdId",
+        "ownerId",
+        "memberIds",
+        "name",
+        "category",
+        "quantity",
+        "unit",
+        "source",
+        "inventoryItemId",
+        "purchased",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PurchaseHistory": {
+      "title": "PurchaseHistory",
+      "description": "Registro de una compra o ticket guardado con metadatos fiscales opcionales y referencia a foto.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array" },
+        "recordType": { "type": "string", "enum": ["ticket", "lista"] },
+        "purchaseDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "purchaseTime": { "type": "string", "minLength": 0, "maxLength": 10 },
+        "itemCount": { "type": "number" },
+        "itemsSummary": { "type": "array" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "storeName": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "storeAddress": { "type": "string", "minLength": 0, "maxLength": 220 },
+        "registerNumber": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "cashierName": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "terminalId": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "website": { "type": "string", "minLength": 0, "maxLength": 200 },
+        "qrCodeText": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "invoiceNumber": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "paymentMethod": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "totalAmount": { "type": "number" },
+        "taxBreakdown": { "type": "array" },
+        "hasReceiptPhoto": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "householdId",
+        "ownerId",
+        "memberIds",
+        "purchaseDate",
+        "itemCount",
+        "itemsSummary",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReceiptPhoto": {
+      "title": "ReceiptPhoto",
+      "description": "Fotografía comprimida y fechada de un ticket de compra para consulta y ampliación bajo demanda.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array" },
+        "purchaseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "purchaseDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "storeName": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "imageDataUrl": { "type": "string", "minLength": 30, "maxLength": 420000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "householdId",
+        "ownerId",
+        "memberIds",
+        "purchaseId",
+        "purchaseDate",
+        "storeName",
+        "imageDataUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HouseholdMemory": {
+      "title": "HouseholdMemory",
+      "description": "Memoria doméstica persistente de Tomatito compartida por el hogar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array" },
+        "favoriteDishes": { "type": "array" },
+        "dislikedDishes": { "type": "array" },
+        "cookingStyle": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "stapleIngredients": { "type": "array" },
+        "availableCookingMinutes": { "type": "number" },
+        "budgetLevel": { "type": "string", "enum": ["economico", "equilibrado", "flexible"] },
+        "menuPreferences": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "proactiveFrequency": { "type": "string", "enum": ["diaria", "semanal", "solo_urgente", "desactivada"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "householdId",
+        "ownerId",
+        "memberIds",
+        "favoriteDishes",
+        "dislikedDishes",
+        "cookingStyle",
+        "stapleIngredients",
+        "availableCookingMinutes",
+        "budgetLevel",
+        "menuPreferences",
+        "proactiveFrequency",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TomatitoConversation": {
+      "title": "TomatitoConversation",
+      "description": "Historial persistente de mensajes con Tomatito estrictamente aislado por hogar.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "householdId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberIds": { "type": "array" },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "householdId",
+        "ownerId",
+        "memberIds",
+        "messages",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil privado de cada usuario autenticado."
+    },
+    "/households/{householdId}": {
+      "schema": { "$ref": "#/entities/Household" },
+      "description": "Documento maestro de cada hogar (casa_principal en Mutxamel y home_madrid en Madrid)."
+    },
+    "/households/{householdId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/HouseholdMember" },
+      "description": "Miembros autorizados del hogar."
+    },
+    "/households/{householdId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Inventario de alimentos y productos del hogar."
+    },
+    "/households/{householdId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealRecord" },
+      "description": "Historial de comidas preparadas."
+    },
+    "/households/{householdId}/weeklyPlan/{planId}": {
+      "schema": { "$ref": "#/entities/WeeklyMealPlan" },
+      "description": "Planificación semanal de comidas."
+    },
+    "/households/{householdId}/shoppingList/{itemId}": {
+      "schema": { "$ref": "#/entities/ShoppingItem" },
+      "description": "Lista inteligente de la compra."
+    },
+    "/households/{householdId}/purchaseHistory/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseHistory" },
+      "description": "Historial de compras completadas y tickets escaneados."
+    },
+    "/households/{householdId}/receiptPhotos/{purchaseId}": {
+      "schema": { "$ref": "#/entities/ReceiptPhoto" },
+      "description": "Fotografías comprimidas y fechadas de los tickets de compra."
+    },
+    "/households/{householdId}/memory/{memoryId}": {
+      "schema": { "$ref": "#/entities/HouseholdMemory" },
+      "description": "Memoria doméstica persistente de Tomatito compartida por el hogar."
+    },
+    "/households/{householdId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/TomatitoConversation" },
+      "description": "Conversación persistente de Tomatito aislada por hogar."
+    }
+  }
+}

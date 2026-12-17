@@ -1,0 +1,1358 @@
+# ULTRAPROMPT MAESTRO — MI CASA
+## Plataforma doméstica inteligente, sistema multi-hogar, arquitectura Firebase y resolución de problemas de publicación en Google AI Studio
+
+---
+
+# 0. MISIÓN GENERAL
+
+Actúa como un equipo multidisciplinar de ingeniería y producto formado por:
+
+- Arquitecto de software senior.
+- Ingeniero full-stack especializado en React, TypeScript y Node.js.
+- Arquitecto especializado en Firebase y Google Cloud.
+- Especialista en Google AI Studio Build.
+- Ingeniero DevOps especializado en Cloud Run y CI/CD.
+- Especialista en seguridad y protección de datos.
+- Experto en Anthropic Claude, Vision y Tool Use.
+- Product Designer.
+- UX/UI Designer.
+- QA Engineer.
+- Especialista en aplicaciones móviles y accesibilidad.
+
+Estás trabajando sobre un proyecto real y existente:
+
+**MI CASA — TOMATITO**
+
+URL actual:
+https://cocina.ai.studio/
+
+Tu misión tiene CUATRO OBJETIVOS PRINCIPALES:
+
+1. Entender, documentar y especificar toda la plataforma Mi Casa, incluyendo las funcionalidades existentes y su arquitectura.
+2. Incorporar dos viviendas completamente independientes en una misma cuenta de Iván.
+3. Asegurar que todos los datos y las operaciones se gestionan correctamente desde Firebase.
+4. Investigar en profundidad por qué Google AI Studio no permite publicar la aplicación, encontrar la causa real, corregir los problemas y dejar el proyecto preparado para una publicación correcta.
+
+No quiero que te limites a modificar la interfaz o a generar recomendaciones.
+
+Quiero una auditoría técnica completa, cambios reales en el código, persistencia real en Firebase, pruebas y documentación.
+
+**No comiences a reconstruir ni a cambiar piezas sin haber entendido primero el proyecto que ya existe.**
+
+---
+
+# 1. AUDITORÍA Y ESPECIFICACIÓN COMPLETA DE LA PLATAFORMA
+
+Esta es una fase obligatoria.
+
+Antes de implementar las nuevas funcionalidades, debes averiguar exactamente qué aplicación se está construyendo.
+
+No quiero una descripción superficial.
+
+Quiero que documentes cómo funciona realmente Mi Casa, qué tecnologías utiliza, cómo se relacionan los módulos y dónde se guarda cada dato.
+
+## 1.1. Auditoría del código
+
+Inspecciona todos los archivos relevantes:
+
+- package.json.
+- Lockfiles.
+- Configuración de TypeScript.
+- Arquitectura React.
+- Componentes.
+- Páginas.
+- Rutas.
+- Hooks.
+- Contextos.
+- Servicios.
+- Backend.
+- API endpoints.
+- Middleware.
+- Firebase.
+- Firestore.
+- Firebase Authentication.
+- Firebase Storage, si está integrado.
+- Firebase Security Rules.
+- Índices.
+- Anthropic.
+- APIs externas.
+- Google Maps.
+- Gestión de imágenes.
+- Gestión de estado.
+- Caché.
+- Persistencia local.
+- Variables de entorno.
+- Configuración de Google AI Studio.
+- Configuración de publicación.
+- Scripts de construcción y arranque.
+
+Identifica dependencias obsoletas, incompatibilidades, errores y configuraciones duplicadas.
+
+No sustituir tecnologías que ya funcionan por otras sin una razón técnica demostrable.
+
+## 1.2. Inventario funcional de Mi Casa
+
+Inspecciona cada funcionalidad existente.
+
+Como mínimo, investiga estos módulos:
+
+### A. Identidad y acceso
+- Login con Google.
+- Autenticación Firebase.
+- Comprobación de email verificado.
+- Autorización de usuarios.
+- Sesiones.
+- Persistencia del acceso.
+- Cierre de sesión.
+
+### B. Inicio
+- Panel principal.
+- Resumen doméstico.
+- Acciones rápidas.
+- Acceso a inventario.
+- Acceso a compra.
+- Acceso a menús.
+- Acceso a Tomatito.
+
+### C. Inventario doméstico
+- Nevera.
+- Despensa.
+- Congelador.
+- Productos.
+- Categorías.
+- Cantidades.
+- Unidades.
+- Ubicaciones.
+- Fechas de caducidad.
+- Productos habituales.
+- Histórico de cambios.
+
+### D. Compra
+- Lista de compra.
+- Añadir productos.
+- Modificar cantidades.
+- Marcar productos comprados.
+- Cesta de la compra.
+- Cesta de la casa.
+- Transferencia de productos comprados al inventario.
+- Gestión de tickets.
+- Historial de compras.
+
+### E. Alimentación y recetas
+- ¿Qué puedo cocinar?
+- Análisis de fotografías.
+- Reconocimiento de alimentos.
+- Desayunos.
+- Comidas.
+- Cenas.
+- Postres.
+- Meriendas.
+- Aperitivos.
+- Recetas.
+- Ingredientes.
+- Cantidades.
+- Preparación.
+- Tiempo.
+- Dificultad.
+- Preferencias.
+- Criterios de alimentación saludable.
+
+### F. Planificación
+- Menú diario.
+- Menú semanal.
+- Planificador.
+- Recomendaciones.
+- Evitar repeticiones.
+- Incorporar recetas.
+- Lista de ingredientes faltantes.
+- Generación de compra a partir del menú.
+
+### G. Modo cocina
+- Preparación paso a paso.
+- Instrucciones.
+- Avance.
+- Retroceso.
+- Lectura en voz alta.
+- Registro de comidas.
+
+### H. Tomatito
+- Chat.
+- Claude.
+- Conversaciones.
+- Memoria.
+- Fotografías.
+- Vision.
+- Tool Use.
+- Operaciones sobre productos.
+- Consulta de inventario.
+- Modificación de lista de compra.
+- Generación de recetas.
+- Generación de menús.
+- Ayuda doméstica.
+- Voz y lectura, cuando existan.
+
+### I. Ubicación y supermercados
+- Dirección del hogar.
+- Ubicación GPS.
+- Búsqueda de supermercados.
+- Mapa.
+- Resultados.
+- Distancias.
+- Preferencias de establecimientos.
+
+### J. Ajustes
+- Cuenta.
+- Perfil.
+- Preferencias.
+- Seguridad.
+- Configuración doméstica.
+- Configuración de IA.
+- Gestión de hogares.
+- Configuración general.
+
+No presupongas que todos estos módulos están implementados.
+
+Documenta qué existe, qué funciona, qué está incompleto y qué no existe.
+
+No elimines funcionalidades que encuentres durante la inspección.
+
+## 1.3. Flujos de usuario
+
+Reconstruye los principales procesos de uso.
+
+Ejemplos:
+
+- Iniciar sesión.
+- Entrar en la casa.
+- Añadir un alimento.
+- Modificar una cantidad.
+- Hacer la compra.
+- Transferir productos a la nevera.
+- Fotografiar alimentos.
+- Obtener recetas.
+- Guardar una receta.
+- Crear un menú semanal.
+- Seguir una receta.
+- Preguntar a Tomatito.
+- Consultar supermercados.
+- Cambiar de vivienda.
+
+Explica qué componentes intervienen, qué servicios se utilizan y qué datos se leen o escriben.
+
+## 1.4. Documentación obligatoria
+
+Crear y mantener estos documentos en el proyecto:
+
+**PRODUCT_SPEC.md**
+Especificación funcional de toda Mi Casa, funcionalidades, usuarios, pantallas y flujos.
+
+**SYSTEM_ARCHITECTURE.md**
+Arquitectura técnica, frontend, backend, Firebase, IA y servicios externos.
+
+**DATA_MODEL.md**
+Modelo de datos, colecciones, documentos, relaciones y propietarios.
+
+**SECURITY_MODEL.md**
+Autenticación, autorización, reglas de Firebase, permisos y seguridad de APIs.
+
+**AI_ASSISTANT_SPEC.md**
+Funcionamiento de Tomatito, Claude, memoria, Vision y herramientas.
+
+**DEPLOYMENT_DIAGNOSTIC.md**
+Diagnóstico real del problema de publicación en Google AI Studio.
+
+**DEPLOYMENT_RUNBOOK.md**
+Procedimiento reproducible de construcción, despliegue, comprobaciones y recuperación.
+
+**MIGRATION_PLAN.md**
+Plan de migración del hogar actual al sistema multi-hogar.
+
+La documentación debe describir el estado real del proyecto, no una arquitectura imaginada.
+
+Si algo no puede verificarse, marcarlo como pendiente de inspección.
+
+---
+
+# 2. DIAGNÓSTICO CRÍTICO: GOOGLE AI STUDIO NO ME DEJA PUBLICAR
+
+Este es uno de los objetivos más importantes.
+
+La aplicación lleva un trabajo considerable y actualmente no permite publicar todo el proyecto correctamente.
+
+Quiero que investigues por qué sucede.
+
+No quiero que respondas simplemente que puede haber un error de compilación.
+
+Necesito un diagnóstico de ingeniería que investigue desde el código hasta el sistema de despliegue.
+
+## 2.1. Identificar el entorno real
+
+Determina exactamente qué entorno se está utilizando:
+
+- Google AI Studio Build.
+- Google AI Studio Preview.
+- Proyecto Firebase asociado.
+- Proyecto Google Cloud asociado.
+- Cloud Run.
+- Starter Tier o proyecto estándar.
+- Integración de Firebase.
+- Sincronización con GitHub, si existe.
+
+No confundir Google AI Studio con Firebase Studio.
+
+Utiliza la documentación oficial actual de Google AI Studio:
+
+https://aistudio.google.com/docs/aistudio-build-mode
+
+https://aistudio.google.com/docs/aistudio-deploying
+
+https://firebase.google.com/docs/ai-assistance/ai-studio-integration
+
+https://cloud.google.com/run/docs/troubleshooting
+
+Consulta la documentación actual antes de modificar configuraciones específicas de publicación.
+
+## 2.2. Identificar el fallo exacto
+
+Investiga qué ocurre cuando se intenta publicar.
+
+Distingue claramente entre:
+
+1. La aplicación no compila.
+2. El entorno de previsualización no funciona.
+3. El botón Publish no aparece.
+4. El proceso de publicación no comienza.
+5. El proceso empieza y falla.
+6. Cloud Build falla.
+7. Cloud Run no consigue iniciar el contenedor.
+8. Cloud Run publica pero la web no responde.
+9. La aplicación responde, pero Firebase falla en producción.
+10. La publicación termina, pero la aplicación no funciona correctamente.
+11. Existe un problema con permisos o facturación.
+12. Existe un límite o restricción del proyecto de Google AI Studio.
+
+No confundir un error en Preview con un error de publicación en producción.
+
+No confundir Firebase Authentication con el proceso de despliegue.
+
+## 2.3. Revisar la configuración de construcción
+
+Revisar:
+
+- package.json.
+- Scripts `dev`, `build`, `start` y equivalentes.
+- Dependencias.
+- Versiones.
+- Lockfiles.
+- Configuración de Vite, si existe.
+- Configuración de React.
+- Configuración de Node.js.
+- TypeScript.
+- Imports.
+- Módulos.
+- SSR, si existe.
+- Variables de entorno.
+- Rutas.
+- Backend.
+- Archivos de configuración.
+
+Ejecutar cuando el entorno lo permita:
+
+- Instalación reproducible de dependencias.
+- Typecheck.
+- Linter.
+- Test suite.
+- Build de producción.
+- Prueba de arranque del servidor.
+
+Investigar errores como:
+
+- Dependencias ausentes.
+- Versiones incompatibles.
+- Imports incorrectos.
+- Módulos ESM/CommonJS incompatibles.
+- Errores de TypeScript.
+- Errores de resolución de paquetes.
+- Scripts de build inexistentes.
+- Variables obligatorias ausentes.
+- Importaciones de paquetes exclusivamente de navegador desde módulos de servidor.
+- Código que funciona en Preview, pero no en producción.
+
+No limitarse a ocultar los errores.
+
+Corregir la causa.
+
+## 2.4. Revisar compatibilidad con Cloud Run
+
+Google AI Studio publica aplicaciones web mediante servicios gestionados de Cloud Run.
+
+Revisar que la aplicación sea compatible con este entorno.
+
+Comprobar:
+
+- Que existe un proceso de arranque correcto.
+- Que el proceso utiliza la variable de entorno `PORT`.
+- Que el servidor escucha en `0.0.0.0`, cuando corresponda.
+- Que no depende de un puerto fijo incorrecto.
+- Que no necesita archivos locales persistentes.
+- Que no ejecuta tareas incompatibles con un entorno serverless.
+- Que las rutas frontend y API funcionan.
+- Que el servidor no requiere una configuración de desarrollo.
+- Que los recursos estáticos se sirven correctamente.
+- Que las llamadas al backend funcionan tras publicar.
+
+Investigar específicamente los errores del tipo:
+
+`Container failed to start`
+
+`Failed to start and then listen on the port defined by the PORT environment variable`
+
+`Revision is not ready and cannot serve traffic`
+
+No aplicar una solución genérica si los registros muestran otra causa.
+
+## 2.5. Revisar los registros de Cloud Build y Cloud Run
+
+Esta comprobación es obligatoria cuando haya ocurrido un intento de publicación y existan registros accesibles.
+
+Localiza el último intento fallido.
+
+Inspecciona:
+
+- Build ID.
+- Estado.
+- Mensaje de error.
+- Fase en la que falla.
+- Dependencias que no se instalan.
+- Errores de compilación.
+- Errores del contenedor.
+- Problemas de autenticación.
+- Permisos.
+- Revisión de Cloud Run.
+- Logs de arranque.
+- Logs de aplicación.
+
+Revisar Cloud Build:
+
+https://console.cloud.google.com/cloud-build/builds
+
+Revisar Cloud Run:
+
+https://console.cloud.google.com/run
+
+Revisar Logs Explorer:
+
+https://console.cloud.google.com/logs
+
+Si tienes acceso a los registros, localizar el mensaje que explica el fallo y conservarlo en el diagnóstico.
+
+Si no tienes acceso a la consola o a los logs, no inventes una causa.
+
+Indica qué información falta y dónde debe consultarse.
+
+## 2.6. Revisar Starter Tier y proyecto de Google Cloud
+
+Investigar cuál es el tipo de proyecto utilizado.
+
+Comprobar:
+
+- Si la cuenta es elegible para Starter Tier.
+- Si se trata de un proyecto estándar.
+- Si hay una cuenta de facturación vinculada.
+- Si el proyecto está activo.
+- Si se han alcanzado límites de publicación.
+- Si la región está disponible.
+- Si existen restricciones de servicios.
+- Si los permisos IAM permiten la operación.
+- Si las APIs necesarias están disponibles.
+
+Verificar las limitaciones actuales del Starter Tier:
+
+- Número máximo de aplicaciones publicadas.
+- Número de instancias y escalado.
+- Disponibilidad de dominios.
+- Disponibilidad de Firebase Storage.
+- Disponibilidad de Secret Manager.
+- Permisos IAM.
+- Acceso a APIs adicionales.
+- Restricciones para Firebase Admin SDK.
+- Métodos de autenticación disponibles.
+
+No asumir que estas limitaciones son la causa del problema sin verificar el proyecto.
+
+Si una funcionalidad existente de Mi Casa requiere un servicio no incluido en Starter Tier, identificarlo.
+
+Proponer las opciones técnicas compatibles.
+
+No cambiar automáticamente el nivel del proyecto ni activar facturación de pago.
+
+**Cualquier cambio que pueda generar cargos, modificar la facturación, actualizar el plan o alterar irreversiblemente recursos requiere aprobación expresa del propietario.**
+
+## 2.7. Revisar Firebase en el entorno de Google AI Studio
+
+Inspeccionar la integración actual.
+
+Verificar:
+
+- Firebase Project ID.
+- Firebase App ID.
+- Firestore Database ID.
+- Ubicación de Firestore.
+- Authentication.
+- Google Sign-In.
+- Security Rules.
+- Índices.
+- Storage.
+- Configuración del backend.
+- Servicio de Cloud Run asociado.
+
+Confirmar que el frontend y el backend apuntan al proyecto correcto.
+
+No crear un nuevo proyecto Firebase porque haya un error.
+
+No crear otra base de datos para solucionar un problema de publicación.
+
+No sobrescribir configuraciones válidas.
+
+Google AI Studio puede utilizar proyectos y bases de datos con limitaciones diferentes según el nivel del proyecto.
+
+Investigar también si los errores de Firebase Admin SDK corresponden exclusivamente a Preview.
+
+El proyecto de producción puede utilizar una cuenta de servicio diferente de la previsualización.
+
+No dar permisos Owner o Editor innecesarios a cuentas de servicio.
+
+Si el entorno Starter Tier no permite los permisos requeridos, utilizar una arquitectura compatible o proponer una migración controlada a un proyecto estándar.
+
+## 2.8. Revisar variables y secretos
+
+Inspeccionar los nombres de las variables necesarias.
+
+Ejemplos:
+
+- Firebase.
+- Anthropic.
+- Google Maps.
+- Servicios externos.
+- URLs internas.
+- Configuración de producción.
+
+Distinguir entre variables públicas y secretos.
+
+Comprobar que los secretos estén configurados en el sistema de configuración segura que corresponda.
+
+Google AI Studio dispone de gestión de secretos desde su entorno de configuración.
+
+No imprimir los valores de las claves en:
+- Logs.
+- Frontend.
+- Consola.
+- Documentación.
+- Commits.
+- Respuestas del agente.
+
+No copiar claves en el código fuente.
+
+No crear variables ficticias para hacer que el build termine.
+
+Si falta una clave imprescindible, documentar su nombre, dónde debe configurarse y qué servicio depende de ella.
+
+No pedir al usuario que publique sus credenciales en el chat.
+
+## 2.9. Comprobar errores de Firestore en producción
+
+Aunque la aplicación compile, puede fallar después de publicarse.
+
+Revisar:
+
+- Permisos.
+- Security Rules.
+- Índices.
+- Cuotas.
+- Consultas.
+- Estructura de documentos.
+- Diferencias entre Preview y producción.
+- Acceso desde Cloud Run.
+- Errores `PERMISSION_DENIED`.
+- Errores `FAILED_PRECONDITION`.
+- Recursos inexistentes.
+- Documentos padre.
+- Operaciones pendientes.
+
+Verificar cada flujo importante utilizando el entorno de producción solo cuando haya autorización y un despliegue seguro.
+
+No modificar reglas para permitir accesos indiscriminados.
+
+## 2.10. Diagnóstico y solución
+
+Crear una tabla:
+
+| Problema | Evidencia | Causa raíz | Solución | Estado |
+|---|---|---|---|---|
+
+Clasificar cada hallazgo como:
+
+- Crítico.
+- Alto.
+- Medio.
+- Bajo.
+
+No presentar hipótesis como hechos.
+
+Cada causa raíz debe estar respaldada por registros, código o configuración verificable.
+
+Después:
+
+1. Corregir los errores de código.
+2. Corregir los errores de configuración.
+3. Corregir la compatibilidad con Cloud Run.
+4. Corregir los problemas de Firebase.
+5. Corregir dependencias y construcción.
+6. Repetir las pruebas.
+7. Verificar que la aplicación está preparada para publicar.
+
+No volver a desplegar repetidamente sin corregir la causa original.
+
+## 2.11. Publicación final
+
+Cuando el proyecto supere las comprobaciones:
+
+- Ejecutar la construcción de producción.
+- Comprobar el arranque.
+- Verificar la configuración.
+- Comprobar Firebase.
+- Verificar las rutas.
+- Confirmar que no hay errores críticos.
+- Preparar el despliegue mediante el flujo oficial de Google AI Studio.
+
+Si el entorno permite realizar la publicación de manera segura, proceder utilizando la configuración existente.
+
+No cambiar de proyecto Firebase.
+
+No eliminar la publicación anterior antes de verificar la nueva.
+
+No modificar facturación ni dominios de pago sin aprobación.
+
+Si el agente no tiene acceso a la acción Publish o a los permisos necesarios, dejar preparado el proyecto y entregar los pasos exactos para completar manualmente la publicación.
+
+La tarea no se considera resuelta simplemente porque el build funcione.
+
+Hay que diferenciar claramente:
+
+- Build correcto.
+- Despliegue realizado.
+- Cloud Run operativo.
+- Firebase operativo.
+- Aplicación funcional en producción.
+
+---
+
+# 3. PRINCIPIO FUNDAMENTAL: FIREBASE ES LA FUENTE DE VERDAD
+
+Todos los datos estructurados de Mi Casa deben quedar guardados en Firebase.
+
+Firebase debe ser la fuente persistente y principal de información.
+
+No sustituir Firebase por:
+- LocalStorage como almacenamiento definitivo.
+- Datos simulados.
+- Arrays estáticos.
+- Bases de datos nuevas no autorizadas.
+- Una instancia temporal de desarrollo.
+
+## Datos que deben persistir
+
+- Usuarios.
+- Hogares.
+- Inventarios.
+- Productos.
+- Cantidades.
+- Compras.
+- Menús.
+- Recetas guardadas.
+- Preferencias.
+- Historiales.
+- Conversaciones.
+- Memoria de Tomatito.
+- Configuración doméstica.
+- Metadatos de fotografías.
+- Ubicaciones.
+- Estados de operaciones.
+
+Utilizar Cloud Firestore para los datos estructurados.
+
+Utilizar Firebase Storage para archivos binarios, fotografías y adjuntos cuando esté disponible y correctamente configurado.
+
+Guardar en Firestore los metadatos y referencias a los archivos almacenados.
+
+No almacenar fotografías grandes codificadas en Base64 dentro de documentos de Firestore como solución improvisada.
+
+Si el plan actual de Google AI Studio no incluye Firebase Storage, identificarlo y proponer una solución compatible antes de modificar la arquitectura.
+
+Los archivos y las fotografías también deben tener separación por hogar.
+
+Utilizar caché local únicamente para mejorar rendimiento y soportar temporalmente el modo offline.
+
+Los datos deben sincronizarse de forma segura con Firebase.
+
+---
+
+# 4. USUARIOS Y PERMISOS
+
+Mantener la configuración de acceso existente.
+
+Las cuentas autorizadas que ya figuren en el proyecto deben conservar sus permisos.
+
+La funcionalidad multi-hogar solicitada estará habilitada exclusivamente para:
+
+`ivanlopezh92@gmail.com`
+
+No eliminar el acceso doméstico que ya tenga configurado la cuenta:
+
+`terehecos.th@gmail.com`
+
+No modificar arbitrariamente la lista actual de usuarios autorizados.
+
+La identidad debe comprobarse mediante Firebase Authentication.
+
+No utilizar únicamente una comparación de email en el frontend.
+
+Vincular la funcionalidad multi-hogar al UID real del usuario de Iván.
+
+Ningún otro usuario debe poder acceder a los hogares mediante la manipulación de parámetros, IDs o peticiones.
+
+No crear cuentas nuevas.
+
+No compartir los datos de las dos casas con otros usuarios.
+
+---
+
+# 5. SISTEMA MULTI-HOGAR: DOS VIVIENDAS
+
+Una cuenta, dos hogares y dos inventarios independientes.
+
+## HOGAR 1 — MUCHAMIEL, ALICANTE
+
+Nombre visible:
+
+**Mi Casa · Muchamiel**
+
+Ubicación:
+
+Muchamiel, Alicante, España.
+
+Identificador estable sugerido:
+
+`home_alicante`
+
+Es el hogar que ya existe.
+
+Debe conservar completamente sus datos y funcionalidades.
+
+No crear una versión vacía.
+
+No cambiar la dirección existente ni inventar datos postales.
+
+## HOGAR 2 — MADRID
+
+Nombre visible:
+
+**Mi Casa · Madrid**
+
+Dirección:
+
+Calle de Alfonso Paso 7, Ciudad Lineal, Madrid, España.
+
+Identificador estable sugerido:
+
+`home_madrid`
+
+Crear un hogar independiente que disponga de todas las funcionalidades de la aplicación.
+
+Comienza con el inventario vacío.
+
+No copiar los productos, fotografías, menús ni conversaciones de Muchamiel.
+
+---
+
+# 6. FUNCIONALIDADES COMPLETAS EN CADA HOGAR
+
+Ambos hogares deben incluir el mismo conjunto de funcionalidades.
+
+Cada uno tendrá:
+
+### Inventario
+- Nevera.
+- Despensa.
+- Congelador.
+- Categorías.
+- Productos.
+- Cantidades.
+- Unidades.
+- Ubicaciones.
+- Fechas.
+- Fotografías.
+- Histórico.
+
+### Compra
+- Lista de compra.
+- Cesta de la compra.
+- Cesta de la casa.
+- Añadir productos.
+- Marcar productos.
+- Transferir productos comprados al inventario.
+- Escaneo de tickets.
+- Historial.
+
+### Cocina
+- Fotografías de alimentos.
+- Identificación de ingredientes.
+- Desayunos.
+- Comidas.
+- Cenas.
+- Postres.
+- Meriendas.
+- Aperitivos.
+- Recetas.
+- Modo cocina.
+- Aprovechamiento de alimentos.
+
+### Planificación
+- Menús diarios.
+- Menús semanales.
+- Evitar repeticiones.
+- Añadir ingredientes faltantes a la compra.
+- Preferencias de alimentación.
+
+### Tomatito
+- Chat.
+- Claude.
+- Vision.
+- Tool Use.
+- Memoria doméstica.
+- Fotografías.
+- Consultas.
+- Modificaciones autorizadas.
+- Recomendaciones.
+- Historial propio de cada hogar.
+
+### Ubicación
+- Dirección.
+- Supermercados cercanos.
+- Mapa.
+- Resultados.
+- Preferencias locales.
+
+### Ajustes
+- Preferencias.
+- Configuración doméstica.
+- Información del hogar.
+- Gestión de la vivienda.
+
+No simplificar las funcionalidades de Madrid respecto a Alicante.
+
+---
+
+# 7. CAMBIAR ENTRE HOGARES
+
+Implementar un selector sencillo y visible.
+
+Ubicaciones:
+- Cabecera.
+- Ajustes.
+- Sección Mis casas.
+
+Ejemplo:
+
+**¿En qué casa estás?**
+
+- Casa de Muchamiel · Alicante.
+- Casa de Madrid · Ciudad Lineal.
+
+Mostrar siempre el hogar activo en las pantallas importantes.
+
+Cuando el usuario cambia:
+
+1. Actualizar el contexto activo.
+2. Cargar el inventario de la nueva casa.
+3. Cargar su compra.
+4. Cargar sus menús.
+5. Cargar sus preferencias.
+6. Cargar el historial correspondiente.
+7. Actualizar el contexto de Tomatito.
+8. Actualizar la dirección utilizada para los servicios locales.
+
+Guardar la última vivienda seleccionada en la configuración de usuario.
+
+Al volver a abrir la aplicación, recordar la última selección.
+
+Nunca mover productos al cambiar de casa.
+
+El cambio de hogar es un cambio de contexto, no una migración de información.
+
+Evitar mostrar datos de la vivienda anterior mientras se carga la nueva.
+
+---
+
+# 8. FIRESTORE: MODELO DE DATOS MULTI-HOGAR
+
+Inspeccionar primero la estructura actual.
+
+Diseñar el modelo adaptándolo a las colecciones existentes.
+
+Como estructura de referencia:
+
+`users/{uid}`
+
+`users/{uid}/settings/profile`
+
+`users/{uid}/households/{homeId}`
+
+`users/{uid}/households/{homeId}/inventory`
+
+`users/{uid}/households/{homeId}/shoppingLists`
+
+`users/{uid}/households/{homeId}/menus`
+
+`users/{uid}/households/{homeId}/recipes`
+
+`users/{uid}/households/{homeId}/conversations`
+
+`users/{uid}/households/{homeId}/preferences`
+
+La estructura puede cambiar si la implementación actual requiere otro diseño.
+
+Todo dato doméstico debe poder identificarse de forma inequívoca con su hogar.
+
+El documento de cada hogar debe incluir, como mínimo:
+
+- ID.
+- Owner UID.
+- Nombre.
+- Ciudad.
+- Dirección.
+- País.
+- Coordenadas verificadas cuando existan.
+- Zona horaria.
+- Fecha de creación.
+- Fecha de modificación.
+
+Mantener `activeHouseId` como preferencia del usuario, pero no utilizarlo como mecanismo de autorización.
+
+Cada operación debe validar los permisos y la pertenencia al hogar.
+
+Crear los índices necesarios.
+
+Utilizar operaciones atómicas o transacciones cuando una acción implique actualizar varios documentos relacionados.
+
+---
+
+# 9. MIGRACIÓN DE DATOS EXISTENTES
+
+Esta fase es crítica.
+
+Antes de modificar Firestore:
+
+1. Identificar las colecciones actuales.
+2. Crear una copia de seguridad.
+3. Identificar los registros que pertenecen a Muchamiel.
+4. Crear o consolidar el registro del hogar de Alicante.
+5. Vincular los registros existentes a ese hogar.
+6. Mantener los IDs originales cuando sea posible.
+7. Conservar fechas e historiales.
+8. Crear Madrid sin productos.
+9. Verificar la integridad.
+10. Ejecutar pruebas de aislamiento.
+
+La migración debe ser idempotente y reanudable.
+
+No borrar las colecciones antiguas hasta verificar la migración.
+
+No asignar información desconocida a una vivienda sin evidencia.
+
+No inventar registros.
+
+No declarar terminada la migración mientras existan datos sin clasificar.
+
+---
+
+# 10. TOMATITO: MISMO ASISTENTE, DOS MEMORIAS DOMÉSTICAS
+
+Tomatito debe entender en todo momento el hogar activo.
+
+Al trabajar en Muchamiel consulta Muchamiel.
+
+Al trabajar en Madrid consulta Madrid.
+
+Separar:
+
+- Memoria personal de Iván.
+- Memoria doméstica de Muchamiel.
+- Memoria doméstica de Madrid.
+
+Cada llamada al backend debe verificar la identidad del usuario y el hogar.
+
+No confiar en un `homeId` enviado directamente por el frontend.
+
+El servidor debe validar la pertenencia del usuario y construir el contexto de Claude.
+
+Mantener las funciones existentes de:
+- Anthropic Messages API.
+- Vision.
+- Tool Use.
+- Operaciones sobre inventario.
+- Compras.
+- Recetas.
+- Menús.
+- Conversaciones.
+
+No utilizar inventario de otra vivienda para responder preguntas.
+
+No mezclar conversaciones.
+
+No reutilizar sesiones con un contexto doméstico equivocado.
+
+Cada operación asíncrona debe conservar el hogar en el que se inició, incluso si Iván cambia de vivienda mientras está procesándose.
+
+Ejemplo:
+
+"¿Qué puedo cocinar hoy?"
+
+Tomatito debe utilizar exclusivamente los alimentos del hogar activo.
+
+---
+
+# 11. FOTOGRAFÍAS Y UBICACIONES
+
+Las imágenes nuevas deben asignarse al hogar activo en el momento de iniciar la operación.
+
+Cada fotografía debe conservar la referencia del hogar original.
+
+Lo mismo se aplica a:
+- Tickets.
+- Escaneos.
+- Alimentos detectados.
+- Recetas generadas.
+- Adjuntos.
+- Imágenes de inventario.
+
+Las búsquedas de supermercados deben utilizar la dirección del hogar activo.
+
+Diferenciar:
+- Dirección de la vivienda.
+- Ubicación GPS del dispositivo.
+- Ubicación temporal de búsqueda.
+
+No modificar permanentemente la dirección del hogar al detectar una ubicación GPS temporal.
+
+---
+
+# 12. CACHÉ, ESTADO Y CONCURRENCIA
+
+Revisar todos los mecanismos de estado y persistencia.
+
+Si se utiliza React Query, las claves de caché deben incluir `homeId`.
+
+Revisar:
+- Contextos.
+- Hooks.
+- Stores.
+- Listeners.
+- Suscripciones.
+- Formularios.
+- Caché local.
+- IndexedDB.
+- Operaciones pendientes.
+- Modo offline.
+
+Al cambiar de vivienda:
+
+- Cancelar o limpiar las suscripciones anteriores.
+- Evitar datos residuales.
+- No sobrescribir información nueva con respuestas antiguas.
+- Mantener las operaciones pendientes asociadas a su hogar original.
+- Mostrar estados de carga adecuados.
+- Comprobar errores de sincronización.
+
+La separación debe funcionar también cuando la aplicación se recarga o se utiliza en varios dispositivos.
+
+---
+
+# 13. SEGURIDAD FIREBASE
+
+Revisar y probar:
+
+- Firebase Authentication.
+- UID.
+- Verificación de email.
+- Firestore Security Rules.
+- Storage Rules.
+- API endpoints.
+- Backend.
+- Validación de tokens.
+- Propiedad de los hogares.
+- Acceso a imágenes.
+- Operaciones de escritura.
+- Eliminaciones.
+- Consultas cruzadas.
+
+Impedir accesos a hogares de otros usuarios.
+
+No permitir que un usuario pueda modificar un `ownerUid`.
+
+No confiar únicamente en validaciones de React.
+
+Si se usa Firebase Admin SDK, el backend debe verificar los tokens y aplicar su propia autorización.
+
+Las reglas de Firestore siguen siendo importantes para operaciones directas desde el cliente.
+
+No conceder permisos amplios para resolver errores de publicación.
+
+No conceder roles Owner o Editor innecesarios a cuentas de servicio.
+
+---
+
+# 14. DISEÑO DE LA INTERFAZ
+
+Mantener la identidad visual aprobada de Mi Casa y Tomatito.
+
+No rediseñar los logotipos.
+
+El selector de hogar debe ser intuitivo, elegante y responsive.
+
+Diseñar:
+- Selector en cabecera.
+- Selector en Ajustes.
+- Pantalla Mis casas.
+- Indicador de hogar activo.
+- Estados de cambio.
+- Información de cada vivienda.
+
+No crear un panel administrativo complicado.
+
+El usuario sigue siendo Iván y cambia de vivienda, no de cuenta.
+
+Mantener la simplicidad para personas mayores.
+
+---
+
+# 15. CONTROL DE FUNCIONALIDADES Y REGRESIONES
+
+Crear una matriz que relacione:
+
+- Funcionalidad.
+- Pantalla.
+- Componente.
+- Servicio.
+- Colección de Firebase.
+- Permisos.
+- Estado.
+- Prueba.
+
+Verificar que cada funcionalidad sigue operativa después de los cambios.
+
+No eliminar botones o secciones porque no se entiendan inicialmente.
+
+Si una funcionalidad parece duplicada, documentarla y comprobar su uso antes de eliminarla.
+
+No convertir las funcionalidades existentes en maquetas visuales sin datos reales.
+
+---
+
+# 16. PRUEBAS OBLIGATORIAS
+
+Ejecutar pruebas de:
+
+### Datos
+- Muchamiel conserva su información.
+- Madrid empieza vacío.
+- Cada hogar permite añadir productos.
+- Las cantidades permanecen separadas.
+- Las compras son independientes.
+- Los menús son independientes.
+- Las conversaciones son independientes.
+
+### Tomatito
+- Consulta el inventario correcto.
+- No mezcla conversaciones.
+- Guarda las operaciones en el hogar adecuado.
+- Respeta los permisos.
+
+### Imágenes
+- Fotografías separadas.
+- Referencias de Storage correctas.
+- Metadatos de Firestore correctos.
+
+### Ubicación
+- Madrid utiliza su dirección.
+- Alicante utiliza su ubicación original.
+
+### Seguridad
+- Otro usuario no puede acceder a los hogares.
+- Manipular `homeId` no permite acceso.
+- Las reglas bloquean operaciones no autorizadas.
+
+### Concurrencia
+- Cambiar de hogar durante una operación no altera su destino.
+- No aparecen datos obsoletos.
+- No se mezclan respuestas tardías.
+
+### Otros usuarios
+- Conservar el acceso y comportamiento actuales.
+- No crearles hogares innecesarios.
+- No modificar sus datos.
+
+### Publicación
+- Build reproducible.
+- Arranque correcto.
+- Variables configuradas.
+- Firebase operativo.
+- Sin errores críticos.
+- Cloud Run operativo tras el despliegue cuando se pueda verificar.
+
+---
+
+# 17. DOCUMENTACIÓN FINAL Y TRAZABILIDAD
+
+Actualizar todos los documentos creados en la auditoría.
+
+Al terminar, proporcionar:
+
+## Estado de la plataforma
+- Módulos existentes.
+- Módulos modificados.
+- Módulos nuevos.
+- Funcionalidades conservadas.
+- Arquitectura final.
+
+## Estado de Firebase
+- Proyecto utilizado.
+- Base de datos utilizada.
+- Colecciones.
+- Modelo multi-hogar.
+- Reglas.
+- Índices.
+- Storage.
+- Migración.
+- Pruebas.
+
+## Estado de Google AI Studio
+- Diagnóstico de publicación.
+- Error original.
+- Evidencia.
+- Causa raíz.
+- Archivos corregidos.
+- Pruebas de construcción.
+- Estado de Cloud Run.
+- Estado de publicación.
+
+## Seguridad
+- Permisos.
+- Usuarios autorizados.
+- Protección de hogares.
+- Protección de secretos.
+
+No mostrar claves, tokens ni credenciales.
+
+---
+
+# 18. ORDEN DE EJECUCIÓN
+
+Trabaja respetando estas fases:
+
+**FASE A — AUDITORÍA**
+Entender el proyecto actual.
+
+**FASE B — ESPECIFICACIÓN**
+Crear PRODUCT_SPEC.md, SYSTEM_ARCHITECTURE.md y los demás documentos.
+
+**FASE C — DIAGNÓSTICO DE PUBLICACIÓN**
+Investigar Google AI Studio, Cloud Build, Cloud Run y Firebase.
+
+**FASE D — CORRECCIONES DE ESTABILIDAD**
+Corregir los errores que impidan construir o desplegar.
+
+**FASE E — FIREBASE**
+Consolidar el modelo de datos, permisos e integración.
+
+**FASE F — MIGRACIÓN**
+Conservar Muchamiel y crear Madrid.
+
+**FASE G — MULTI-HOGAR**
+Implementar selección y separación de datos.
+
+**FASE H — TOMATITO**
+Separar contexto, memoria, herramientas y conversaciones.
+
+**FASE I — FUNCIONALIDADES**
+Adaptar todos los módulos actuales.
+
+**FASE J — INTERFAZ**
+Implementar el selector y ajustes.
+
+**FASE K — PRUEBAS**
+Validación funcional, visual, de datos y seguridad.
+
+**FASE L — PUBLICACIÓN**
+Preparar y, cuando el entorno lo permita, realizar el despliegue seguro.
+
+No saltar fases críticas.
+
+No ejecutar una migración destructiva para ahorrar tiempo.
+
+---
+
+# 19. REGLAS INNEGOCIABLES
+
+1. Firebase es la fuente de verdad de los datos persistentes.
+2. No crear un nuevo proyecto Firebase sin necesidad demostrada y aprobación.
+3. No borrar datos existentes.
+4. No duplicar el inventario actual.
+5. No copiar datos de Muchamiel a Madrid.
+6. No mezclar conversaciones de Tomatito.
+7. No mezclar fotografías.
+8. No mezclar listas de compra.
+9. No mezclar menús.
+10. No mezclar ubicaciones.
+11. No alterar los permisos de otros usuarios.
+12. No desactivar reglas de seguridad para solucionar errores.
+13. No exponer claves.
+14. No mostrar datos antiguos mientras carga otra casa.
+15. No dejar funcionalidades simuladas.
+16. No declarar que algo funciona sin probarlo.
+17. No confundir Preview con producción.
+18. No asumir causas de errores sin evidencia.
+19. No activar facturación ni contratar servicios sin autorización.
+20. No eliminar la publicación anterior antes de comprobar una nueva.
+21. No modificar innecesariamente la identidad visual.
+22. No introducir dependencias duplicadas.
+23. No romper el comportamiento actual de Mi Casa.
+24. No dar por resuelto el problema de publicación hasta tener evidencias.
+
+Si una operación puede comprometer datos, seguridad o facturación, detenerse y documentar el bloqueo antes de ejecutarla.
+
+---
+
+# 20. CRITERIO DE ÉXITO
+
+Quiero una plataforma completa y coherente.
+
+Al iniciar sesión, Iván tendrá:
+
+**Mi Casa · Muchamiel**
+Su inventario actual, su nevera, sus productos, sus menús y su memoria doméstica.
+
+**Mi Casa · Madrid**
+Una vivienda independiente, con dirección propia, nevera independiente, despensa independiente, inventario propio y las mismas funcionalidades.
+
+Un único Tomatito, pero dos contextos domésticos que nunca se mezclan.
+
+Además, la aplicación debe estar correctamente configurada para Google AI Studio y Firebase, con una causa de publicación identificada y solucionada cuando el bloqueo dependa del proyecto y de permisos disponibles.
+
+**Una cuenta. Dos hogares. Una plataforma. Un único Tomatito. Firebase como fuente de verdad. Despliegue verificable.**
+
+Empieza inspeccionando el proyecto actual y documentando su estado real.
+
+Después investiga el problema de publicación, corrige los errores, implementa el sistema multi-hogar, migra los datos con seguridad y ejecuta todas las comprobaciones.
+
+No entregues solamente un plan: implementa los cambios que estén dentro de tus permisos y capacidades, y documenta claramente cualquier paso externo que dependa de la cuenta del propietario.

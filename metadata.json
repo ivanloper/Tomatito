@@ -1,0 +1,6 @@
+{
+  "name": "La Casa en Orden",
+  "description": "Asistente doméstico inteligente para gestionar alimentos, despensa, comidas, lista de la compra y supermercados cercanos.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

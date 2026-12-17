@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Tomatito, tu ayudante inteligente de cocina y hogar">
+  <defs>
+    <radialGradient id="tomatoBody" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FF5A4E"/>
+      <stop offset="52%" stop-color="#E63228"/>
+      <stop offset="100%" stop-color="#BA1C15"/>
+    </radialGradient>
+    <linearGradient id="chefHat" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="80%" stop-color="#F7F9FB"/>
+      <stop offset="100%" stop-color="#E6ECF1"/>
+    </linearGradient>
+    <linearGradient id="leafGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34C786"/>
+      <stop offset="100%" stop-color="#138457"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle ground shadow -->
+  <ellipse cx="128" cy="236" rx="58" ry="9" fill="#081622" fill-opacity="0.28"/>
+
+  <!-- Vibrant Red Tomato Body -->
+  <path
+    d="M128 84 C68 84 36 122 39 170 C42 212 78 234 128 234 C178 234 214 212 217 170 C220 122 188 84 128 84 Z"
+    fill="url(#tomatoBody)"
+    stroke="#8F140E"
+    stroke-opacity="0.35"
+    stroke-width="2.5"
+  />
+
+  <!-- Glossy tomato highlight -->
+  <ellipse cx="82" cy="134" rx="20" ry="12" transform="rotate(-26 82 134)" fill="#FFFFFF" fill-opacity="0.28"/>
+  <circle cx="67" cy="153" r="5" fill="#FFFFFF" fill-opacity="0.25"/>
+
+  <!-- Fresh green calyx leaves peeking beneath chef hat -->
+  <path d="M128 94 C109 82 86 85 73 98 C91 100 109 102 128 99 Z" fill="url(#leafGreen)"/>
+  <path d="M128 94 C147 82 170 85 183 98 C165 100 147 102 128 99 Z" fill="url(#leafGreen)"/>
+  <path d="M128 92 C116 78 101 74 91 81 C104 88 114 94 128 96 Z" fill="#1FA56D"/>
+  <path d="M128 92 C140 78 155 74 165 81 C152 88 142 94 128 96 Z" fill="#1FA56D"/>
+
+  <!-- Crisp White Chef Toque (Hat) -->
+  <g>
+    <path
+      d="M78 72 C64 65 62 40 80 33 C88 15 112 10 128 19 C144 10 168 15 176 33 C194 40 192 65 178 72 L173 91 L83 91 Z"
+      fill="url(#chefHat)"
+      stroke="#152B3C"
+      stroke-opacity="0.24"
+      stroke-width="3"
+      stroke-linejoin="round"
+    />
+    <!-- Chef hat band -->
+    <rect
+      x="80"
+      y="76"
+      width="96"
+      height="18"
+      rx="8"
+      fill="#FFFFFF"
+      stroke="#152B3C"
+      stroke-opacity="0.24"
+      stroke-width="2.5"
+    />
+    <!-- Emerald chef ribbon -->
+    <rect x="88" y="82.5" width="80" height="5" rx="2.5" fill="#1B9A67"/>
+    <!-- Soft hat pleats -->
+    <path d="M107 41 C107 52 108 63 110 71" stroke="#152B3C" stroke-opacity="0.16" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M128 36 C128 49 128 61 128 71" stroke="#152B3C" stroke-opacity="0.16" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M149 41 C149 52 148 63 146 71" stroke="#152B3C" stroke-opacity="0.16" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Friendly Face -->
+  <ellipse cx="80" cy="174" rx="12" ry="7" fill="#FF9F8C" fill-opacity="0.58"/>
+  <ellipse cx="176" cy="174" rx="12" ry="7" fill="#FF9F8C" fill-opacity="0.58"/>
+
+  <!-- Eyes -->
+  <circle cx="99" cy="153" r="9.5" fill="#18221D"/>
+  <circle cx="157" cy="153" r="9.5" fill="#18221D"/>
+  <circle cx="102.5" cy="149.5" r="3.4" fill="#FFFFFF"/>
+  <circle cx="160.5" cy="149.5" r="3.4" fill="#FFFFFF"/>
+
+  <!-- Cheerful eyebrows -->
+  <path d="M88 137 C95 132 104 132 110 137" fill="none" stroke="#6E130F" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M146 137 C152 132 161 132 168 137" fill="none" stroke="#6E130F" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Warm smile -->
+  <path d="M106 174 C114 190 142 190 150 174" fill="none" stroke="#18221D" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Chef neckerchief accent -->
+  <path d="M103 224 C117 232 139 232 153 224" fill="none" stroke="#1B9A67" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="128" cy="229" r="4.8" fill="#FFFFFF"/>
+</svg>
